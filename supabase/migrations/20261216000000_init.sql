@@ -210,8 +210,8 @@ select cron.schedule(
 );
 
 -- ---------- The prototype pole ----------
-insert into public.devices (id, name, location)
-values ('pole-01', 'Pole 01', 'UNITEN prototype');
+insert into public.devices (id, name)
+values ('pole-01', 'Pole 01');
 
 -- Hash of the key in smart_street_light/secrets.h. To rotate it:
 --   update private.device_keys

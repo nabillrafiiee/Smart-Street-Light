@@ -69,22 +69,24 @@ class _Header extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(device?.name ?? AppConfig.deviceId, style: Txt.title(size: 24)),
-                    const SizedBox(height: 2),
-                    Row(
-                      children: [
-                        Flexible(
-                          child: Text(
-                            device?.location ?? 'Street light controller',
-                            style: Txt.body(color: Palette.textMuted, size: 13.5),
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ),
-                        if (reading.simulated) ...[
-                          const SizedBox(width: 8),
-                          const SimulatedTag(),
+                    if (device?.location != null || reading.simulated) ...[
+                      const SizedBox(height: 4),
+                      Row(
+                        children: [
+                          if (device?.location case final location?) ...[
+                            Flexible(
+                              child: Text(
+                                location,
+                                style: Txt.body(color: Palette.textMuted, size: 13.5),
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                            if (reading.simulated) const SizedBox(width: 8),
+                          ],
+                          if (reading.simulated) const SimulatedTag(),
                         ],
-                      ],
-                    ),
+                      ),
+                    ],
                   ],
                 ),
               ),

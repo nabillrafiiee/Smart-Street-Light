@@ -9,7 +9,7 @@ import 'sample.dart';
 Widget _host(Reading r) => MaterialApp(
       theme: buildTheme(),
       home: Scaffold(
-        body: LiveScreen(reading: r, device: const DeviceInfo(id: 'pole-01', name: 'Pole 01', location: 'UNITEN prototype')),
+        body: LiveScreen(reading: r, device: const DeviceInfo(id: 'pole-01', name: 'Pole 01')),
       ),
     );
 
